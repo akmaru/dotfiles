@@ -17,6 +17,7 @@ require("plugins.lsp")
 require("plugins.format")
 require("plugins.lang")
 require("plugins.herdr")
+require("plugins.fyler")
 
 require("config.keymaps")
 require("config.autocmds")

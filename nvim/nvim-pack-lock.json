@@ -28,6 +28,10 @@
       "rev": "5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a",
       "src": "https://github.com/folke/flash.nvim"
     },
+    "fyler.nvim": {
+      "rev": "8fe34a34fdd307ee762a2099be90b259fce39d21",
+      "src": "https://github.com/FylerOrg/fyler.nvim"
+    },
     "gitsigns.nvim": {
       "rev": "ea38d317af34f8ffcfbaf0f0dcc1471736661a4c",
       "src": "https://github.com/lewis6991/gitsigns.nvim"

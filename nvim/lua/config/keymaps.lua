@@ -143,11 +143,12 @@ map({ "n", "x" }, "<leader>sr", function()
   require("grug-far").open({ transient = true })
 end, { desc = "Search and Replace" })
 
--- ファイラ (neo-tree)
-map("n", "<leader>e", "<cmd>Neotree toggle reveal_force_cwd<cr>", { desc = "Explorer NeoTree" })
-map("n", "<leader>fe", "<cmd>Neotree toggle reveal_force_cwd<cr>", { desc = "Explorer NeoTree" })
-map("n", "<leader>ge", "<cmd>Neotree float git_status<cr>", { desc = "Git Explorer" })
-map("n", "<leader>be", "<cmd>Neotree float buffers<cr>", { desc = "Buffer Explorer" })
+-- ファイラ (fyler)
+local function fyler_toggle()
+  require("fyler").toggle({ kind = "split_left_most" })
+end
+map("n", "<leader>e", fyler_toggle, { desc = "Explorer Fyler" })
+map("n", "<leader>fe", fyler_toggle, { desc = "Explorer Fyler" })
 
 -- git (snacks)
 if vim.fn.executable("lazygit") == 1 then
