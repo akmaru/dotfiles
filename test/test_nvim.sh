@@ -262,21 +262,25 @@ else
     fail "'spelllang' does not exclude CJK characters"
 fi
 
-# Test 14: fyler.nvim is on trial as the only file explorer. neo-tree must be
-# out of the session; two explorers would fight over directory buffers (`nvim .`).
+# Test 14: fyler.nvim is the file explorer, chosen over neo-tree. neo-tree must
+# be gone, not just unloaded: two explorers would fight over directory buffers
+# (`nvim .`), and a leftover in the lockfile would be reinstalled on every machine.
 echo ""
 echo "Test 14: Check fyler.nvim is the only file explorer"
 fyler_assert='
   assert(vim.fn.exists(":Fyler") == 2, ":Fyler is not defined")
   assert(require("fyler.config").DATA.use_as_default_explorer == true, "fyler does not open directory buffers")
   assert(vim.fn.exists(":Neotree") == 0, "neo-tree is still loaded")
+  for _, p in ipairs(vim.pack.get()) do
+    assert(p.spec.name ~= "neo-tree.nvim" and p.spec.name ~= "nui.nvim", p.spec.name .. " is still installed")
+  end
   -- fyler swaps the directory buffer for its finder in a vim.schedule() callback
   vim.cmd.edit(vim.fn.stdpath("config"))
   vim.wait(3000, function() return vim.bo.filetype == "fyler_finder" end)
   assert(vim.bo.filetype == "fyler_finder", "a directory buffer opens as " .. vim.bo.filetype)
   assert(vim.api.nvim_win_get_config(0).relative ~= "", "fyler opened a directory outside a floating window")'
 if run_nvim_lua "${fyler_assert}"; then
-    pass "fyler.nvim opens directories and neo-tree is not loaded"
+    pass "fyler.nvim opens directories and neo-tree is uninstalled"
 else
     fail "fyler.nvim is not the only file explorer (nvim/lua/plugins/fyler.lua / ui.lua)"
 fi
