@@ -21,13 +21,14 @@ nvim/
 │   └── autocmds.lua           # autocmd (treesitter の有効化を含む)
 └── lua/plugins/
     ├── colorscheme.lua        # monokai-pro
-    ├── ui.lua                 # snacks, lualine, bufferline, which-key, gitsigns, neo-tree, trouble など
+    ├── ui.lua                 # snacks, lualine, bufferline, which-key, gitsigns, trouble など
     ├── editor.lua             # mini.ai, mini.pairs, flash, grug-far, persistence
     ├── treesitter.lua         # nvim-treesitter (main ブランチ) とパーサの一覧
     ├── lsp.lua                # vim.lsp.config / vim.lsp.enable、mason、診断表示、LSP のキーマップ
     ├── format.lua             # conform (保存時フォーマット), nvim-lint
     ├── lang.lua               # 言語別 (Rust, C/C++, Markdown, SQL, Ansible)
-    └── herdr.lua              # herdr-nvim
+    ├── herdr.lua              # herdr-nvim
+    └── fyler.lua              # fyler.nvim (ファイラ。neo-tree から試用で乗り換え中)
 ```
 
 各ファイルは先頭で `require("config.pack").add({...})` を呼んでプラグインを追加し、続けて `setup()` を呼ぶ。

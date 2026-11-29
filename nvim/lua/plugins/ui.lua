@@ -1,5 +1,5 @@
 -- 画面まわり: snacks (ピッカー・通知・lazygit など)、ステータスライン、バッファ一覧、
--- キーマップのガイド、ファイラ、git の差分表示、一覧パネル。
+-- キーマップのガイド、git の差分表示、一覧パネル。ファイラは plugins/fyler.lua。
 require("config.pack").add({
   "folke/snacks.nvim",
   "nvim-mini/mini.nvim", -- mini.icons / mini.ai / mini.pairs をこの 1 リポジトリでまかなう
@@ -9,13 +9,10 @@ require("config.pack").add({
   "lewis6991/gitsigns.nvim",
   "folke/trouble.nvim",
   "folke/todo-comments.nvim",
-  -- neo-tree とその依存
-  "nvim-lua/plenary.nvim",
-  "MunifTanjim/nui.nvim",
-  "nvim-neo-tree/neo-tree.nvim",
+  "nvim-lua/plenary.nvim", -- cmake-tools / conform / todo-comments などが使うライブラリ
 })
 
--- アイコン。nvim-web-devicons を前提にするプラグイン (neo-tree, bufferline など) にも
+-- アイコン。nvim-web-devicons を前提にするプラグイン (bufferline など) にも
 -- mini.icons を使わせる
 require("mini.icons").setup()
 MiniIcons.mock_nvim_web_devicons()
@@ -79,7 +76,7 @@ require("lualine").setup({
     lualine_y = { "progress", "location" },
     lualine_z = {},
   },
-  extensions = { "neo-tree", "trouble" },
+  extensions = { "trouble" },
 })
 
 require("bufferline").setup({
@@ -89,7 +86,7 @@ require("bufferline").setup({
     end,
     diagnostics = "nvim_lsp",
     always_show_bufferline = false,
-    offsets = { { filetype = "neo-tree", text = "Neo-tree", highlight = "Directory", text_align = "left" } },
+    offsets = { { filetype = "fyler_finder", text = "Fyler", highlight = "Directory", text_align = "left" } },
   },
 })
 
@@ -150,21 +147,3 @@ require("gitsigns").setup({
 
 require("trouble").setup({})
 require("todo-comments").setup({})
-
-require("neo-tree").setup({
-  sources = { "filesystem", "buffers", "git_status" },
-  open_files_do_not_replace_types = { "terminal", "Trouble", "trouble", "qf" },
-  filesystem = {
-    bind_to_cwd = false,
-    follow_current_file = { enabled = true },
-    use_libuv_file_watcher = true,
-  },
-  window = {
-    mappings = {
-      ["l"] = "open",
-      ["h"] = "close_node",
-      ["<space>"] = "none",
-      ["P"] = { "toggle_preview", config = { use_float = false } },
-    },
-  },
-})
