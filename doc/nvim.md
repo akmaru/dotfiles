@@ -28,7 +28,7 @@ nvim/
     ├── format.lua             # conform (保存時フォーマット), nvim-lint
     ├── lang.lua               # 言語別 (Rust, C/C++, Markdown, SQL, Ansible)
     ├── herdr.lua              # herdr-nvim
-    └── fyler.lua              # fyler.nvim (ファイラ。neo-tree から試用で乗り換え中)
+    └── fyler.lua              # fyler.nvim (ファイラ)
 ```
 
 各ファイルは先頭で `require("config.pack").add({...})` を呼んでプラグインを追加し、続けて `setup()` を呼ぶ。
