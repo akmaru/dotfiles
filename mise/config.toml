@@ -44,19 +44,11 @@ terraform = "latest"
 ## AWS CLI
 awscli = "latest"
 
-## Google Cloud CLI (also required by `gws auth setup`)
-## Pinned: with "latest", the vfox backend queries storage.googleapis.com on
-## every hook-env call when not installed, slowing shell startup by 4-6s (#5)
-gcloud = "594.0.1"
-
 # GitHub CLI
 gh = "latest"
 
 # GitLab CLI
 glab = "latest"
-
-# Google Workspace CLI
-"github:googleworkspace/cli" = "latest"
 
 # Issue tracker
 "github:steveyegge/beads" = "latest"
