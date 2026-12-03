@@ -24,6 +24,11 @@ esac
 ${DOT_PATH}/install/aws.sh
 
 #
+# Google Workspace CLI
+#
+${DOT_PATH}/install/gwscli.sh
+
+#
 # Rust
 #
 #./install_rust.sh

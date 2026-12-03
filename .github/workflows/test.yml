@@ -100,6 +100,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: ./test/test_aws.sh
 
+      - name: Test gwscli
+        if: ${{ !cancelled() }}
+        run: ./test/test_gwscli.sh
+
       - name: Test git config
         if: ${{ !cancelled() }}
         run: ./test/test_git.sh
